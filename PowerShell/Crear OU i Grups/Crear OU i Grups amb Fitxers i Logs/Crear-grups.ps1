@@ -20,6 +20,10 @@ function Crear-Grup {
         Get-ADGroup -Identity $nom -ErrorAction Stop | Out-Null
     }
     catch {
-        New-ADGroup -Name $nom -Path $ruta -GroupScope $scope -GroupCategory $categoria -ErrorAction SilentlyContinue
+        New-ADGroup -Name $nom -Path $ruta -GroupScope $scope -GroupCategory $categoria -ErrorAction Stop
+    }
+
+    if ($pare) {
+        Add-ADGroupMember -Identity $pare -Members $nom -ErrorAction Stop
     }
 }

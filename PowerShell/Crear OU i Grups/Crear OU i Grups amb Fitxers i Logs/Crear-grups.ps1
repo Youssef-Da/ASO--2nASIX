@@ -27,3 +27,12 @@ function Crear-Grup {
         Add-ADGroupMember -Identity $pare -Members $nom -ErrorAction Stop
     }
 }
+
+if (-not (Comprovar-Ruta)) {
+    exit
+}
+
+if (-not (Test-Path $fitxer)) {
+    exit
+}
+

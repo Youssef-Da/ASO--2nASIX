@@ -64,4 +64,4 @@ $OUs = Import-Csv $fitxer
 
 foreach ($ou in $OUs) {
     Crear-OU -nom $ou.Nom
-}
+} 

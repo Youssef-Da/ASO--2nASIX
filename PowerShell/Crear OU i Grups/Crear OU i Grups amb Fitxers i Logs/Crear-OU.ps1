@@ -25,20 +25,28 @@ function Comprovar-Ruta {
 }
 function Crear-OU {
     param([string]$nom)
-
+    
+    $existeix = $false
     try {
         Get-ADOrganizationalUnit -Identity "OU=$nom,$ruta" -ErrorAction Stop | Out-Null
         Escriure-Log "L'OU '$nom' ja existeix a la ruta '$ruta'"
     }
     catch {
-        try {
-            New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction SilentlyContinue
-            Escriure-Log "S'ha creat l'OU '$nom' a la ruta '$ruta'"
-        }
-        catch {
-            Escriure-Log "ERR" "No s'ha pogut crear l'OU '$nom'"
-        }
+        $existeix = $false
     }
+
+    if ($existeix) {
+        Escriure-Log "L'OU '$nom' ja existeix a la ruta '$ruta'"
+        return
+    }
+
+    try {
+        New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
+        Escriure-Log "S'ha creat l'OU '$nom' a la ruta '$ruta'"
+        }
+    catch {
+        Escriure-Log "ERR" "No s'ha pogut crear l'OU '$nom'"
+        }
 }
 
 Escriure-Log "Inici de l'execució del script"

@@ -1,8 +1,8 @@
 param(
     [Parameter(Mandatory=$true)]
-    [string]$fitxer = ".\projectemusicloud\Implementació d'Active Directory\Scripts Activitat Oral\Grups\grups_exercici9.csv",
+    [string]$fitxer = ".\PowerShell\Crear OU i Grups\Crear OU i Grups amb Fitxers i Logs\grups_exercici.csv",
     [Parameter(Mandatory=$true)]
-    [string]$ruta   = "DC=musiccloud,DC=local"
+    [string]$ruta   = ".\PowerShell\Crear OU i Grups\Crear OU i Grups amb Fitxers i Logs\registre.log"
 )
 function Comprovar-Ruta {
     try {

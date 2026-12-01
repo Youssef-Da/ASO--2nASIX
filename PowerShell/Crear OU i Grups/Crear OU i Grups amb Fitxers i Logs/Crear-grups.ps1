@@ -36,3 +36,9 @@ if (-not (Test-Path $fitxer)) {
     exit
 }
 
+$Grups = Import-Csv $fitxer
+
+foreach ($grup in $Grups) {
+    $rutaCompleta = "$($grup.Ruta)$ruta"
+    Crear-Grup -nom $grup.Nom -rutaOU $rutaCompleta -pare $grup.GrupPare
+}

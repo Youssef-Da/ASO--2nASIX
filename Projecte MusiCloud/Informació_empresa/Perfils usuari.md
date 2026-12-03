@@ -1,7 +1,7 @@
 # Perfils d'usuari
 Segons les necessitats del sistema associades a cada treballador, podem definir diferents perfils.
 
-| Perfil                     | Descripció                                                                                                               | Necessitats principals                                                                                                                 |
+| Perfil                     | Descripció                                                                                                               | Necessitats principals                                                                                                               |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
 | Usuari estàndard           | Treballador habitual d'un departament. Fa servir els recursos propis del seu àmbit de treball.                           | Accedir a la seva carpeta personal, als recursos del seu departament i als recursos comuns de l'empresa.                               |
 | Responsable de departament | Usuari encarregat de coordinar un departament. Necessita consultar informació del seu equip i validar documents interns. | Accedir als recursos del seu departament amb permisos complets i consultar determinats informes o carpetes compartides amb direcció.   |

@@ -1,10 +1,10 @@
 # Passar OU i Grups a fitxers, que es pugui triar la ruta però que n'hi hagi una una per defecte. A més, que comprovi que el fitxer existeix.
 param(
     [Parameter(Mandatory=$true)]
-    [string]$fitxer = ".\PowerShell\Crear OU i Grups\Crear OU i Grups amb Fitxers i Logs\ou_exercici.csv",
+    [string]$fitxer = ".\ou_exercici.csv",
     [Parameter(Mandatory=$true)]
     [string]$ruta   = "DC=musiccloud,DC=local",
-    [string]$log = ".\PowerShell\Crear OU i Grups\Crear OU i Grups amb Fitxers i Logs\registre.log"
+    [string]$log = ".\registre.log"
 )
 
 function Escriure-log {

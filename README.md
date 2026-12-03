@@ -21,4 +21,4 @@ En aquest repositori hi trobaràs:
 
 > El commit perfecte no existeix, només existeix el `git commit -m "arreglat"` seguit de tres més que desmenteixen el primer.
 
-![Animació de contribucions](./Teoria/animacio.svg)
+![Animació de contribucions](./Teoria/animacio.svg) 

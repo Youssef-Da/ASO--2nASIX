@@ -1,3 +1,5 @@
+<img width=100% src="https://capsule-render.vercel.app/api?type=waving&color=0:363636,100:4F4F4F&height=150&section=header&text=%20%20&fontSize=30&fontColor=fff&animation=fadeIn&fontAlignY=30&desc=%20%&descAlignY=50">
+
 # ASO--2nASIX Projecte - MusicCloud
 
 ## Youssef Dahmouni Sadki
@@ -22,3 +24,5 @@ En aquest repositori hi trobaràs:
 > El commit perfecte no existeix, només existeix el `git commit -m "arreglat"` seguit de tres més que desmenteixen el primer.
 
 ![Animació de contribucions](./Teoria/animacio.svg) 
+
+<img width=100% src="https://capsule-render.vercel.app/api?type=waving&color=0:363636,100:4F4F4F&height=120&section=footer"/>

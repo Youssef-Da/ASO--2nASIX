@@ -1,8 +1,8 @@
 param(
     [Parameter(Mandatory=$true)]
-    [string]$fitxer = ".\PowerShell\Crear OU i Grups\Crear OU i Grups amb Fitxers i Logs\grups_exercici.csv",
+    [string]$fitxer = ".\grups_exercici.csv",
     [Parameter(Mandatory=$true)]
-    [string]$ruta   = ".\PowerShell\Crear OU i Grups\Crear OU i Grups amb Fitxers i Logs\registre.log"
+    [string]$ruta   = ".\registre.log"
 )
 function Comprovar-Ruta {
     try {

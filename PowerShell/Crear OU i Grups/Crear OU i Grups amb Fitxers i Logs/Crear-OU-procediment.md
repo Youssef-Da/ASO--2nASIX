@@ -18,3 +18,19 @@ Per comprovar que s'ha creat correctament:
 ```powershell
 Get-ADOrganizationalUnit -Identity "OU=Usuaris,OU=MusicCloud,DC=musiccloud,DC=local"
 ```
+
+## 2. Parts variables i parts fixes
+
+Un cop tinc la comanda principal, miro quines parts canvien cada vegada que vull crear una OU diferent i quines es mantenen sempre igual.
+
+```powershell
+New-ADOrganizationalUnit -Name "Usuaris" -Path "OU=MusicCloud,DC=musiccloud,DC=local"
+```
+
+| Part de la comanda | Tipus | Per què |
+|---|---|---|
+| `New-ADOrganizationalUnit` | Fixa | És sempre la mateixa comanda, només creem OUs |
+| `-Name` | Variable | Cada OU té un nom diferent (Usuaris, Grups, Direccio...) |
+| `-Path` | Variable | Cada OU pot anar en un lloc diferent del domini |
+
+Les parts variables són les que hauré de llegir des del fitxer de dades, així no cal modificar l'script cada vegada que vull crear una OU nova.

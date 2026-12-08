@@ -60,3 +60,18 @@ Per cada situació de l'apartat 4 he decidit com ha de reaccionar l'script. Tots
 | L'OU ja existeix | Escriu un avís al log, no la torna a crear i continua amb la següent fila |
 
 Només el primer error atura l'script. Els altres dos afecten només una fila, així que la resta d'OUs del fitxer es poden crear igualment.
+
+### Comprovació de les situacions d'error
+
+He provat cada situació amb l'script actual al servidor.
+
+**Prova 1. El fitxer CSV no existeix**
+
+```powershell
+./Crear-OU.ps1 -fitxer ./noexisteix.csv -ruta "DC=musiccloud,DC=local" -log ./registre.log
+```
+
+![Prova 1](./Imatges%20Crear-OU/prova1-fitxer-no-existeix.png)
+
+- Esperat: escriure l'error al log i cancel·lar.
+- Obtingut: l'script es cancel·la i no crea cap OU, però al log només surt ERR i es perd el missatge. Passa perquè Escriure-Log només té un paràmetre i la crido amb dos "ERR" i el missatge.

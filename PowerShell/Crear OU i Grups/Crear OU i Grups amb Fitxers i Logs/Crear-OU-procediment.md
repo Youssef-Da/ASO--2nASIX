@@ -38,3 +38,13 @@ Les parts variables són les que hauré de llegir des del fitxer de dades, així
 ## 3. Fitxer de dades d'entrada
 
 Agafo les parts variables de l'apartat 2 `-Name` i `-Path` i les poso com a columnes d'un fitxer CSV.
+
+## 4. Situacions no normals
+
+A part del cas en què tot va bé, he pensat quines situacions poden fer que l'script falli.
+
+| Situació | Exemple |
+|---|---|
+| La ruta del fitxer CSV no és vàlida | El fitxer ou_exercici.csv no existeix o el nom està mal escrit |
+| La ruta del path de l'OU no és vàlida | OU=NoExisteix |
+| L'OU ja existeix | Tornar a executar l'script amb les mateixes dades |

@@ -34,3 +34,7 @@ New-ADOrganizationalUnit -Name "Usuaris" -Path "OU=MusicCloud,DC=musiccloud,DC=l
 | `-Path` | Variable | Cada OU pot anar en un lloc diferent del domini |
 
 Les parts variables són les que hauré de llegir des del fitxer de dades, així no cal modificar l'script cada vegada que vull crear una OU nova.
+
+## 3. Fitxer de dades d'entrada
+
+Agafo les parts variables de l'apartat 2 `-Name` i `-Path` i les poso com a columnes d'un fitxer CSV.

@@ -48,3 +48,15 @@ A part del cas en què tot va bé, he pensat quines situacions poden fer que l's
 | La ruta del fitxer CSV no és vàlida | El fitxer ou_exercici.csv no existeix o el nom està mal escrit |
 | La ruta del path de l'OU no és vàlida | OU=NoExisteix |
 | L'OU ja existeix | Tornar a executar l'script amb les mateixes dades |
+
+## 5. Què farà el programa en cada situació d'error
+
+Per cada situació de l'apartat 4 he decidit com ha de reaccionar l'script. Tots els errors queden apuntats al fitxer de log.
+
+| Situació | Què fa l'script |
+|---|---|
+| La ruta del fitxer CSV no és vàlida | Escriu l'error al log i cancel·la l'execució, perquè sense dades no pot crear cap OU |
+| La ruta del path de l'OU no és vàlida | Escriu l'error al log, no crea aquesta OU i continua amb la següent fila |
+| L'OU ja existeix | Escriu un avís al log, no la torna a crear i continua amb la següent fila |
+
+Només el primer error atura l'script. Els altres dos afecten només una fila, així que la resta d'OUs del fitxer es poden crear igualment.

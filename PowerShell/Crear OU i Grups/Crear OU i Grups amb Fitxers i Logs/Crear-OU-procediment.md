@@ -75,3 +75,14 @@ He provat cada situació amb l'script actual al servidor.
 
 - Esperat: escriure l'error al log i cancel·lar.
 - Obtingut: l'script es cancel·la i no crea cap OU, però al log només surt ERR i es perd el missatge. Passa perquè Escriure-Log només té un paràmetre i la crido amb dos "ERR" i el missatge.
+
+**Prova 2. La ruta del path no és vàlida**
+
+```powershell
+./Crear-OU.ps1 -fitxer ./ou_exercici.csv -ruta "OU=NoExisteix,DC=musiccloud,DC=local" -log ./registre.log
+```
+
+![Prova 2](./Imatges%20Crear-OU/prova2-ruta-no-valida.png)
+
+- Esperat: escriure l'error al log, saltar aquesta fila i continuar amb la següent.
+- Obtingut: el missatge del log és correcte, però l'script es cancel·la sencer. Passa perquè ara la ruta és un paràmetre únic per a tot l'script, no una columna de cada fila del CSV.

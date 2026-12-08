@@ -86,3 +86,19 @@ He provat cada situació amb l'script actual al servidor.
 
 - Esperat: escriure l'error al log, saltar aquesta fila i continuar amb la següent.
 - Obtingut: el missatge del log és correcte, però l'script es cancel·la sencer. Passa perquè ara la ruta és un paràmetre únic per a tot l'script, no una columna de cada fila del CSV.
+
+**Prova 3. L'OU ja existeix**
+
+```powershell
+New-ADOrganizationalUnit -Name Proves -Path "DC=musiccloud,DC=local"
+./Crear-OU.ps1 -fitxer ./ou_exercici.csv -ruta "OU=Proves,DC=musiccloud,DC=local" -log ./registre.log
+```
+
+![Prova 3](./Imatges%20Crear-OU/prova3-ou-ja-existeix.png)
+
+![OUs creades](./Imatges%20Crear-OU/prova3-ous-creades.png)
+
+- Esperat: escriure un avís al log, no tornar-la a crear i continuar.
+- Obtingut: detecta que l'OU ja existeix, però tot i així intenta crear-la i surt un ERR al log. Passa perquè la variable $existeix no es posa mai a $true. A més, totes les OUs s'han creat directament a Proves, i els departaments d'Equips s'han detectat com a repetits. Passa perquè l'script no fa servir la columna Ruta del CSV.
+
+**Conclusió:** l'script actual no compleix el que he decidit a l'apartat 5. Aquests resultats són el punt de partida per a la Fase 2, on el tornaré a fer per versions.

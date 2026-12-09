@@ -151,3 +151,14 @@ Get-Content ./registre-v1.log
 ```
 
 ![Log de l'arreglo 1](./Imatges%20Crear-OU/arreglo1-log.png)
+
+Després comprovo que les OUs existeixen als llocs que indica el CSV.
+
+```powershell
+Get-ADOrganizationalUnit -Filter * | Where-Object { $_.DistinguishedName -notlike "*Proves*" -and $_.Name -ne "Domain Controllers" } | Sort-Object DistinguishedName | ForEach-Object { $_.DistinguishedName }
+```
+
+![OUs creades a l'arreglo 1](./Imatges%20Crear-OU/arreglo1-ous-creades.png)
+
+- Esperat: les 5 OUs principals a l'arrel del domini i les 11 restants dins d'Usuaris i Equips, segons la columna `Ruta`.
+- Obtingut: s'han creat les 16 OUs i cada una és al seu lloc. Direccio, Administracio, SuportTecnic, ProduccioMusical i Informatica surten dues vegades, una dins d'Usuaris i una dins d'Equips, i ja no es detecten com a repetides perquè la ruta és diferent. Al log hi ha una línia de creació per cada OU i cap error.

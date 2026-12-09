@@ -102,3 +102,36 @@ New-ADOrganizationalUnit -Name Proves -Path "DC=musiccloud,DC=local"
 - Obtingut: detecta que l'OU ja existeix, però tot i així intenta crear-la i surt un ERR al log. Passa perquè la variable $existeix no es posa mai a $true. A més, totes les OUs s'han creat directament a Proves, i els departaments d'Equips s'han detectat com a repetits. Passa perquè l'script no fa servir la columna Ruta del CSV.
 
 **Conclusió:** l'script actual no compleix el que he decidit a l'apartat 5. Aquests resultats són el punt de partida per a la Fase 2, on el tornaré a fer per versions.
+
+
+
+## 6. Fase 2: arreglar l'script error per error
+
+Com que l'script ja estava fet, no el torno a escriure des de zero. El vaig arreglant a poc a poc sobre el mateix fitxer, i cada arreglo correspon a un dels errors de les proves de la fase 1. Primer faig que funcioni el cas en què tot va bé i després afegeixo el control de cada error, un per un.
+
+### Arreglo 1. Fer servir la columna Ruta del CSV
+
+L'error: tot es creava a la ruta del paràmetre -ruta i la columna `Ruta` del CSV s'ignorava.
+
+Ara `Crear-OU` rep també la ruta de la fila i construeix la ruta completa:
+
+```powershell
+function Crear-OU {
+    param([string]$nom, [string]$rutaOU)
+
+    if ($rutaOU) {
+        $rutaCompleta = "$rutaOU,$ruta"
+    }
+    else {
+        $rutaCompleta = $ruta
+    }
+```
+
+- Si la fila té `Ruta` per exemple OU=Usuaris, l'OU es crea dins d'aquesta OU: OU=Usuaris,DC=musiccloud,DC=local.
+- Si la fila no té `Ruta`, l'OU es crea directament a la ruta del paràmetre `-ruta`.
+
+I al bucle principal passo la columna de cada fila:
+
+```powershell
+Crear-OU -nom $ou.Nom -rutaOU $ou.Ruta
+```

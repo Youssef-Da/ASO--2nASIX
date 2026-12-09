@@ -24,25 +24,32 @@ function Comprovar-Ruta {
     }
 }
 function Crear-OU {
-    param([string]$nom)
-    
+    param([string]$nom, [string]$rutaOU)
+
+    if ($rutaOU) {
+        $rutaCompleta = "$rutaOU,$ruta"
+    }
+    else {
+        $rutaCompleta = $ruta
+    }
+
     $existeix = $false
     try {
-        Get-ADOrganizationalUnit -Identity "OU=$nom,$ruta" -ErrorAction Stop | Out-Null
-        Escriure-Log "L'OU '$nom' ja existeix a la ruta '$ruta'"
+        Get-ADOrganizationalUnit -Identity "OU=$nom,$rutaCompleta" -ErrorAction Stop | Out-Null
+        Escriure-Log "L'OU '$nom' ja existeix a la ruta '$rutaCompleta'"
     }
     catch {
         $existeix = $false
     }
 
     if ($existeix) {
-        Escriure-Log "L'OU '$nom' ja existeix a la ruta '$ruta'"
+        Escriure-Log "L'OU '$nom' ja existeix a la ruta '$rutaCompleta'"
         return
     }
 
     try {
-        New-ADOrganizationalUnit -Name $nom -Path $ruta -ErrorAction Stop
-        Escriure-Log "S'ha creat l'OU '$nom' a la ruta '$ruta'"
+        New-ADOrganizationalUnit -Name $nom -Path $rutaCompleta -ErrorAction Stop
+        Escriure-Log "S'ha creat l'OU '$nom' a la ruta '$rutaCompleta'"
         }
     catch {
         Escriure-Log "ERR" "No s'ha pogut crear l'OU '$nom'"
@@ -63,5 +70,5 @@ if (-not (Test-Path $fitxer)) {
 $OUs = Import-Csv $fitxer
 
 foreach ($ou in $OUs) {
-    Crear-OU -nom $ou.Nom
+    Crear-OU -nom $ou.Nom -rutaOU $ou.Ruta
 } 

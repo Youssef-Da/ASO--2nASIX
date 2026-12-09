@@ -135,3 +135,19 @@ I al bucle principal passo la columna de cada fila:
 ```powershell
 Crear-OU -nom $ou.Nom -rutaOU $ou.Ruta
 ```
+
+**Prova de l'arreglo 1**
+
+Executo l'script amb el CSV complet al servidor, amb un log nou perquè no es barregi amb el de les proves anteriors
+
+```powershell
+./Crear-OU.ps1 -fitxer ./ou_exercici.csv -ruta "DC=musiccloud,DC=local" -log ./registre-v1.log
+```
+
+Primer miro el log:
+
+```powershell
+Get-Content ./registre-v1.log
+```
+
+![Log de l'arreglo 1](./Imatges%20Crear-OU/arreglo1-log.png)

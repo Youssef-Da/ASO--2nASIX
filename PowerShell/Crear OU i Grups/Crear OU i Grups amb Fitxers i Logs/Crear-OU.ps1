@@ -7,10 +7,10 @@ param(
     [string]$log = ".\registre.log"
 )
 
-function Escriure-log {
-    param([string]$missatge)
+function Escriure-Log {
+    param([string]$nivell, [string]$missatge)
     $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
-    Add-Content -Path $log -Value "$data [LOG] $missatge"
+    Add-Content -Path $log -Value "$data [$nivell] $missatge"
 }
 
 function Comprovar-Ruta {
@@ -19,7 +19,7 @@ function Comprovar-Ruta {
         return $true
     }
     catch {
-        Escriure-log "La ruta especificada no existeix: $ruta"
+        Escriure-Log "ERR" "La ruta especificada no existeix: $ruta"
         return $false
     }
 }
@@ -36,27 +36,27 @@ function Crear-OU {
     $existeix = $false
     try {
         Get-ADOrganizationalUnit -Identity "OU=$nom,$rutaCompleta" -ErrorAction Stop | Out-Null
-        Escriure-Log "L'OU '$nom' ja existeix a la ruta '$rutaCompleta'"
+        Escriure-Log "AVIS" "L'OU '$nom' ja existeix a la ruta '$rutaCompleta'"
     }
     catch {
         $existeix = $false
     }
 
     if ($existeix) {
-        Escriure-Log "L'OU '$nom' ja existeix a la ruta '$rutaCompleta'"
+        Escriure-Log "AVIS" "L'OU '$nom' ja existeix a la ruta '$rutaCompleta'"
         return
     }
 
     try {
         New-ADOrganizationalUnit -Name $nom -Path $rutaCompleta -ErrorAction Stop
-        Escriure-Log "S'ha creat l'OU '$nom' a la ruta '$rutaCompleta'"
+        Escriure-Log "LOG" "S'ha creat l'OU '$nom' a la ruta '$rutaCompleta'"
         }
     catch {
         Escriure-Log "ERR" "No s'ha pogut crear l'OU '$nom'"
         }
 }
 
-Escriure-Log "Inici de l'execució del script"
+Escriure-Log "LOG" "Inici de l'execució del script"
 
 if (-not (Comprovar-Ruta)) {
     exit

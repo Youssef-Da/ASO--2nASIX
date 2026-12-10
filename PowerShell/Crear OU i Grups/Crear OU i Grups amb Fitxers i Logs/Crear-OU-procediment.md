@@ -221,3 +221,12 @@ catch {
     $existeix = $false
 }
 ```
+
+L'avís només s'escriu una vegada, al if que surt de la funció amb return sense intentar crear l'OU:
+
+```powershell
+if ($existeix) {
+    Escriure-Log "AVIS" "L'OU '$nom' ja existeix a la ruta '$rutaCompleta'"
+    return
+}
+```

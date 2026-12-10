@@ -199,3 +199,7 @@ Repeteixo la prova 1 amb un fitxer CSV que no existeix i un log nou, i després 
 Get-Content ./registre-arreglo2.log
 ```
 
+![Log de l'arreglo 2](./Imatges%20Crear-OU/arreglo2-log.png)
+
+- Esperat: Escriure l'error al log amb la categoria i el missatge sencer, i cancel·lar.
+- Obtingut: L'script es cancel·la i al log surt `[ERR] No s'ha trobat el fitxer './noexisteix.csv'`. Ara el missatge ja no es perd.

@@ -239,3 +239,11 @@ Les 16 OUs ja existeixen al domini de la prova de l'arreglo 1. Torno a executar 
 ./Crear-OU.ps1 -fitxer ./ou_exercici.csv -ruta "DC=musiccloud,DC=local" -log ./registre-arreglo3.log
 Get-Content ./registre-arreglo3.log
 ```
+
+![Log de l'arreglo 3](./Imatges%20Crear-OU/arreglo3-log.png)
+
+- Esperat: Escriure un avís al log per cada OU, no tornar-la a crear i continuar amb la següent.
+- Obtingut: Al log hi ha un `[AVIS]` per cadascuna de les OUs i cap `[ERR]`. Ja no intenta crear les OUs que existeixen, i Direccio, Administracio, SuportTecnic, ProduccioMusical i Informatica es comproven a les dues rutes, Usuaris i Equips.
+
+
+

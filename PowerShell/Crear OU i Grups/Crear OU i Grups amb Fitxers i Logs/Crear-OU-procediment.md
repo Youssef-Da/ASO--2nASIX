@@ -166,3 +166,13 @@ Get-ADOrganizationalUnit -Filter * | Where-Object { $_.DistinguishedName -notlik
 ### Arreglo 2. Missatge i nivell al log
 
 L'error a la prova 1 el log només mostrava l'ERR i es perdia el missatge. Escriure-Log només tenia un paràmetre, i quan la cridava amb dos "ERR" i el missatge, el segon no s'escrivia.
+
+Ara la funció rep dos paràmetres, el nivell i el missatge, i el nivell es posa entre claudàtors a cada línia del log:
+
+```powershell
+function Escriure-Log {
+    param([string]$nivell, [string]$missatge)
+    $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+    Add-Content -Path $log -Value "$data [$nivell] $missatge"
+}
+```

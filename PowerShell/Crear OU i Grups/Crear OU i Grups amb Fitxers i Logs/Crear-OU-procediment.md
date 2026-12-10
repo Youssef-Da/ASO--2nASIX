@@ -208,3 +208,16 @@ Get-Content ./registre-arreglo2.log
 ### Arreglo 3. L'OU ja existeix
 
 L'error a la prova 3 l'script detectava que l'OU ja existia i escrivia l'avís, però després la intentava crear igualment i sortia un ERR al log. La variable $existeix començava a $false i no es posava mai a $true, i l'avís s'escrivia dins del try, abans de saber què fer.
+
+Ara, si `Get-ADOrganizationalUnit` troba l'OU, poso $existeix a $true. Si no la troba, salta al catch i es queda a false:
+
+```powershell
+$existeix = $false
+try {
+    Get-ADOrganizationalUnit -Identity "OU=$nom,$rutaCompleta" -ErrorAction Stop | Out-Null
+    $existeix = $true
+}
+catch {
+    $existeix = $false
+}
+```

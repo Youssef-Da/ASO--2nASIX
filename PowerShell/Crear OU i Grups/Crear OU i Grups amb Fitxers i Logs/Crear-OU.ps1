@@ -36,7 +36,7 @@ function Crear-OU {
     $existeix = $false
     try {
         Get-ADOrganizationalUnit -Identity "OU=$nom,$rutaCompleta" -ErrorAction Stop | Out-Null
-        Escriure-Log "AVIS" "L'OU '$nom' ja existeix a la ruta '$rutaCompleta'"
+        $existeix = $true
     }
     catch {
         $existeix = $false

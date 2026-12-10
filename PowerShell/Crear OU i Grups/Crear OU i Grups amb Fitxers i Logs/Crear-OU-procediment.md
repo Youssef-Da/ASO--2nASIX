@@ -190,3 +190,6 @@ Sempre poso el nivell davant del missatge:
 ```powershell
 Escriure-Log "ERR" "No s'ha trobat el fitxer '$fitxer'"
 ```
+**Prova de l'arreglo 2**
+
+Repeteixo la prova 1 amb un fitxer CSV que no existeix i un log nou, i després miro el log

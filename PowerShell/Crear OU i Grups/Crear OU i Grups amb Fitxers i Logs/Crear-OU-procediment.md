@@ -230,3 +230,12 @@ if ($existeix) {
     return
 }
 ```
+
+**Prova de l'arreglo 3**
+
+Les 16 OUs ja existeixen al domini de la prova de l'arreglo 1. Torno a executar l'script amb el CSV complet i un log nou, i després miro el log:
+
+```powershell
+./Crear-OU.ps1 -fitxer ./ou_exercici.csv -ruta "DC=musiccloud,DC=local" -log ./registre-arreglo3.log
+Get-Content ./registre-arreglo3.log
+```

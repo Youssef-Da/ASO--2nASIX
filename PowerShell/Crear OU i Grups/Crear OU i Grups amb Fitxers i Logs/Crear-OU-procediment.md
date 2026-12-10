@@ -192,4 +192,10 @@ Escriure-Log "ERR" "No s'ha trobat el fitxer '$fitxer'"
 ```
 **Prova de l'arreglo 2**
 
-Repeteixo la prova 1 amb un fitxer CSV que no existeix i un log nou, i després miro el log
+Repeteixo la prova 1 amb un fitxer CSV que no existeix i un log nou, i després miro el log:
+
+```powershell
+./Crear-OU.ps1 -fitxer ./noexisteix.csv -ruta "DC=musiccloud,DC=local" -log ./registre-arreglo2.log
+Get-Content ./registre-arreglo2.log
+```
+

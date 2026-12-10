@@ -176,3 +176,17 @@ function Escriure-Log {
     Add-Content -Path $log -Value "$data [$nivell] $missatge"
 }
 ```
+
+Faig servir tres nivells:
+
+| Nivell | Quan |
+|---|---|
+| `LOG` | Tot va bé, inici de l'script i cada OU creada |
+| `ERR` | Error, el fitxer CSV no existeix, la ruta no és vàlida o no s'ha pogut crear l'OU |
+| `AVIS` | Avís, l'OU ja existeix |
+
+Sempre poso el nivell davant del missatge:
+
+```powershell
+Escriure-Log "ERR" "No s'ha trobat el fitxer '$fitxer'"
+```

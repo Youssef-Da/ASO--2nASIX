@@ -162,3 +162,7 @@ Get-ADOrganizationalUnit -Filter * | Where-Object { $_.DistinguishedName -notlik
 
 - Esperat: les 5 OUs principals a l'arrel del domini i les 11 restants dins d'Usuaris i Equips, segons la columna `Ruta`.
 - Obtingut: s'han creat les 16 OUs i cada una és al seu lloc. Direccio, Administracio, SuportTecnic, ProduccioMusical i Informatica surten dues vegades, una dins d'Usuaris i una dins d'Equips, i ja no es detecten com a repetides perquè la ruta és diferent. Al log hi ha una línia de creació per cada OU i cap error.
+
+### Arreglo 2. Missatge i nivell al log
+
+L'error a la prova 1 el log només mostrava l'ERR i es perdia el missatge. Escriure-Log només tenia un paràmetre, i quan la cridava amb dos "ERR" i el missatge, el segon no s'escrivia.

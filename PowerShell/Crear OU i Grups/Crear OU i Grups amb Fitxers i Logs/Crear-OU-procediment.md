@@ -203,3 +203,8 @@ Get-Content ./registre-arreglo2.log
 
 - Esperat: Escriure l'error al log amb la categoria i el missatge sencer, i cancel·lar.
 - Obtingut: L'script es cancel·la i al log surt `[ERR] No s'ha trobat el fitxer './noexisteix.csv'`. Ara el missatge ja no es perd.
+
+
+### Arreglo 3. L'OU ja existeix
+
+L'error a la prova 3 l'script detectava que l'OU ja existia i escrivia l'avís, però després la intentava crear igualment i sortia un ERR al log. La variable $existeix començava a $false i no es posava mai a $true, i l'avís s'escrivia dins del try, abans de saber què fer.

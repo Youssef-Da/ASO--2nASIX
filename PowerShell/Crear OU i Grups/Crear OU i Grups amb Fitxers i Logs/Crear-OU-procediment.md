@@ -250,4 +250,19 @@ Get-Content ./registre-arreglo3.log
 
 L'error a la prova 2 si la ruta no existia, l'script es cancel·lava sencer. A més, fitxer i ruta eren Mandatory, i així els valors per defecte no servien mai.
 
+Ara, si la fila té `Ruta`, comprovo que existeix abans de crear l'OU. Si no existeix, escric l'error, salto aquesta fila i continuo amb la següent:
+
+```powershell
+if ($rutaOU) {
+    $rutaCompleta = "$rutaOU,$ruta"
+    try {
+        Get-ADObject -Identity $rutaCompleta -ErrorAction Stop | Out-Null
+    }
+    catch {
+        Escriure-Log "ERR" "La ruta '$rutaCompleta' no existeix, no es crea l'OU '$nom'"
+        return
+    }
+}
+```
+
 

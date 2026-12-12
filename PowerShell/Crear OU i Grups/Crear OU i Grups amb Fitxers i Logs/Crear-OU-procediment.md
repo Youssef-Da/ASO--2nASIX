@@ -278,3 +278,13 @@ param(
 Si el paràmetre -ruta no existeix, l'script continua cancel·lant-se, perquè afecta totes les files.
 
 
+**Prova de l'arreglo 4**
+
+Faig un CSV amb una fila amb una ruta que no existeix i una altra bona, i executo l'script sense -ruta perquè agafi la de per defecte:
+
+```powershell
+Set-Content ./prova-arreglo4.csv "Nom,Ruta","Musica,OU=NoExisteix","Usuaris,"
+./Crear-OU.ps1 -fitxer ./prova-arreglo4.csv -log ./registre-arreglo4.log
+Get-Content ./registre-arreglo4.log
+```
+

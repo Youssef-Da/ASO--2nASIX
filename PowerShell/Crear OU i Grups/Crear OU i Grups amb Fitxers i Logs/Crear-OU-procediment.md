@@ -246,4 +246,8 @@ Get-Content ./registre-arreglo3.log
 - Obtingut: Al log hi ha un `[AVIS]` per cadascuna de les OUs i cap `[ERR]`. Ja no intenta crear les OUs que existeixen, i Direccio, Administracio, SuportTecnic, ProduccioMusical i Informatica es comproven a les dues rutes, Usuaris i Equips.
 
 
+### Arreglo 4. Ruta no vàlida a una fila i paràmetres per defecte
+
+L'error a la prova 2 si la ruta no existia, l'script es cancel·lava sencer. A més, fitxer i ruta eren Mandatory, i així els valors per defecte no servien mai.
+
 

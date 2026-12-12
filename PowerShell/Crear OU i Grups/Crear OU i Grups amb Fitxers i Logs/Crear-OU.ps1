@@ -1,8 +1,6 @@
 # Passar OU i Grups a fitxers, que es pugui triar la ruta però que n'hi hagi una una per defecte. A més, que comprovi que el fitxer existeix.
 param(
-    [Parameter(Mandatory=$true)]
     [string]$fitxer = ".\ou_exercici.csv",
-    [Parameter(Mandatory=$true)]
     [string]$ruta   = "DC=musiccloud,DC=local",
     [string]$log = ".\registre.log"
 )
@@ -28,6 +26,13 @@ function Crear-OU {
 
     if ($rutaOU) {
         $rutaCompleta = "$rutaOU,$ruta"
+        try {
+            Get-ADObject -Identity $rutaCompleta -ErrorAction Stop | Out-Null
+        }
+        catch {
+            Escriure-Log "ERR" "La ruta '$rutaCompleta' no existeix, no es crea l'OU '$nom'"
+            return
+        }
     }
     else {
         $rutaCompleta = $ruta

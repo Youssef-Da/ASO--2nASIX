@@ -290,3 +290,6 @@ Get-Content ./registre-arreglo4.log
 
 ![Log de l'arreglo 4 i 5](./Imatges%20Crear-OU/arreglo4-log.png)
 
+
+- Esperat: Escriure l'error de la fila amb la ruta dolenta, saltar-la i continuar amb la següent, fent servir la ruta per defecte.
+- Obtingut: Al log surt `[ERR]` per l'OU i l'script continua amb Usuaris, que surt com a `[AVIS]` perquè ja existeix. Sense posar `-ruta` ha fet servir `DC=musiccloud,DC=local`.

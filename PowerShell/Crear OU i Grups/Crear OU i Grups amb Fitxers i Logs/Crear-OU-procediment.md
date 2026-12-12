@@ -265,4 +265,16 @@ if ($rutaOU) {
 }
 ```
 
+I trec `[Parameter(Mandatory=$true)]` dels paràmetres, perquè agafin els valors per defecte quan no els poso:
+
+```powershell
+param(
+    [string]$fitxer = ".\ou_exercici.csv",
+    [string]$ruta   = "DC=musiccloud,DC=local",
+    [string]$log = ".\registre.log"
+)
+```
+
+Si el paràmetre -ruta no existeix, l'script continua cancel·lant-se, perquè afecta totes les files.
+
 

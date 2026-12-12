@@ -288,3 +288,5 @@ Set-Content ./prova-arreglo4.csv "Nom,Ruta","Musica,OU=NoExisteix","Usuaris,"
 Get-Content ./registre-arreglo4.log
 ```
 
+![Log de l'arreglo 4 i 5](./Imatges%20Crear-OU/arreglo4-log.png)
+

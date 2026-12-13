@@ -27,6 +27,14 @@ function Crear-Grup {
     param([string]$nom, [string]$rutaOU, [string]$pare)
 
     try {
+        Get-ADObject -Identity $rutaOU -ErrorAction Stop | Out-Null
+    }
+    catch {
+        Escriure-Log "ERR" "La ruta '$rutaOU' no existeix, no es crea el grup '$nom'"
+        return
+    }
+
+    try {
         Get-ADGroup -Identity $nom -ErrorAction Stop | Out-Null
     }
     catch {

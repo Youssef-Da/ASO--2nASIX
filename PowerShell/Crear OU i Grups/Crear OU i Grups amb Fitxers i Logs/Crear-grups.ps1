@@ -34,13 +34,22 @@ function Crear-Grup {
         return
     }
 
+    $existeix = $false
     try {
         Get-ADGroup -Identity $nom -ErrorAction Stop | Out-Null
+        $existeix = $true
     }
     catch {
-        New-ADGroup -Name $nom -Path $rutaOU -GroupScope $scope -GroupCategory $categoria -ErrorAction Stop
-        Escriure-Log "LOG" "S'ha creat el grup '$nom' a la ruta '$rutaOU'"
+        $existeix = $false
     }
+
+    if ($existeix) {
+        Escriure-Log "AVIS" "El grup '$nom' ja existeix, no es torna a crear"
+        return
+    }
+
+    New-ADGroup -Name $nom -Path $rutaOU -GroupScope $scope -GroupCategory $categoria -ErrorAction Stop
+    Escriure-Log "LOG" "S'ha creat el grup '$nom' a la ruta '$rutaOU'"
 
     if ($pare) {
         Add-ADGroupMember -Identity $pare -Members $nom -ErrorAction Stop

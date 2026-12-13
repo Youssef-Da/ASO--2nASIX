@@ -118,3 +118,14 @@ Get-ADObject -Identity "OU=NoExisteix,DC=musiccloud,DC=local"
 
 - Esperat: un error, perquè l'OU no existeix.
 - Obtingut: ADIdentityNotFoundException. Això és el que haurà de capturar el try/catch de l'script.
+
+**3. El grup ja existeix**
+
+```powershell
+Get-ADGroup -Identity GRP_Prova | Select-Object Name,DistinguishedName
+```
+
+![Prova del grup que ja existeix](./Imatges%20Crear-grups/prova-grup-existeix.png)
+
+- Esperat: que trobi el grup, així l'script sabrà que no l'ha de tornar a crear.
+- Obtingut: troba el grup dins de `OU=Grups`.

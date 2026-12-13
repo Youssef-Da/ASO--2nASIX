@@ -50,8 +50,8 @@ Add-ADGroupMember -Identity "GRP_Administracio" -Members "GRP_CapAdministracio"
 | New-ADGroup | Fixa | És sempre la mateixa comanda, només creem grups |
 | -Name | Variable | Cada grup té un nom diferent GRP_Direccio, GRP_Informatica... |
 | -Path | Variable | Cada grup pot anar en una OU diferent |
-| -GroupScope | Fixa | Tots els grups de MusicCloud són Global |
-| -GroupCategory | Fixa | Tots els grups són de seguretat Security |
+| -GroupScope | Variable | L'àmbit pot canviar, així que és un paràmetre de l'script amb valor per defecte Global |
+| -GroupCategory | Variable | El tipus pot canviar, així que és un paràmetre de l'script amb valor per defecte Security |
 | Add-ADGroupMember | Fixa | És sempre la mateixa comanda per posar un grup dins d'un altre |
 | -Identity | Variable | El grup pare canvia segons el grup i alguns grups no en tenen |
 | -Members | Variable | És el mateix nom del grup que s'acaba de crear |

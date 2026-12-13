@@ -308,3 +308,22 @@ Get-Content ./registre-arreglo3-grups.log
 
 - Esperat: un avís per cada grup, sense tornar a crear cap.
 - Obtingut: 10 línies `[AVIS]`, una per grup, i cap `[LOG]` de creació.
+
+
+### Arreglo 4. El grup pare no existeix
+
+L'error: si el grup pare no existeix, Add-ADGroupMember dona una excepció que no es controla i l'script s'atura.
+
+Ara ho poso dins d'un try/catch. El grup ja s'ha creat abans, així que només es registra l'error i es continua amb la fila:
+
+```powershell
+if ($pare) {
+    try {
+        Add-ADGroupMember -Identity $pare -Members $nom -ErrorAction Stop
+        Escriure-Log "LOG" "S'ha afegit el grup '$nom' dins del grup '$pare'"
+    }
+    catch {
+        Escriure-Log "ERR" "El grup pare '$pare' no existeix, no s'afegeix el grup '$nom'"
+    }
+}
+```

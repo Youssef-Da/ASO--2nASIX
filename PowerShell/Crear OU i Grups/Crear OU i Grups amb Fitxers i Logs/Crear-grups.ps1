@@ -52,8 +52,13 @@ function Crear-Grup {
     Escriure-Log "LOG" "S'ha creat el grup '$nom' a la ruta '$rutaOU'"
 
     if ($pare) {
-        Add-ADGroupMember -Identity $pare -Members $nom -ErrorAction Stop
-        Escriure-Log "LOG" "S'ha afegit el grup '$nom' dins del grup '$pare'"
+        try {
+            Add-ADGroupMember -Identity $pare -Members $nom -ErrorAction Stop
+            Escriure-Log "LOG" "S'ha afegit el grup '$nom' dins del grup '$pare'"
+        }
+        catch {
+            Escriure-Log "ERR" "El grup pare '$pare' no existeix, no s'afegeix el grup '$nom'"
+        }
     }
 }
 

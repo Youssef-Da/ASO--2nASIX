@@ -212,3 +212,31 @@ $rutaCompleta = "$($grup.Ruta),$ruta"
 Crear-Grup -nom $grup.Nom -rutaOU $rutaCompleta -pare $grup.GrupPare
 ```
 Per exemple, la fila GRP_Direccio,OU=Grups, es crea a OU=Grups,DC=musiccloud,DC=local.
+
+
+**Prova de la versió 1**
+
+Executo l'script al servidor amb el CSV complet i un log nou, perquè no es barregi amb altres proves:
+
+```powershell
+./Crear-grups.ps1 -fitxer ./grups_exercici.csv -ruta "DC=musiccloud,DC=local" -log ./registre-v1-grups.log
+```
+
+Primer miro el log:
+
+```powershell
+Get-Content ./registre-v1-grups.log
+```
+
+![Log de la versió 1](./Imatges%20Crear-grups/versio1-log.png)
+
+Després comprovo que els grups existeixen i que cada grup pare té el seu membre:
+
+```powershell
+Get-ADGroup -SearchBase "OU=Grups,DC=musiccloud,DC=local" -Filter * | Sort-Object Name | ForEach-Object { "{0} -> membres: {1}" -f $_.Name, ((Get-ADGroupMember $_ | ForEach-Object Name) -join ", ") }
+```
+
+![Grups creats a la versió 1](./Imatges%20Crear-grups/versio1-grups-creats.png)
+
+- Esperat: els 10 grups creats a OU=Grups, i els 4 grups dins del seu grup pare.
+- Obtingut: S'han creat els 10 grups. GRP_Administracio, GRP_SuportTecnic, GRP_ProduccioMusical i GRP_Informatica tenen com a membre el seu grup, i la resta no en tenen. Al log hi ha una línia d'inici i una de creació per cada grup.

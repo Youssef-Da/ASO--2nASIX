@@ -141,3 +141,17 @@ Get-ADGroup -Identity GRP_NoExisteix
 
 - Esperat: un error, perquè el grup no existeix.
 - Obtingut: ADIdentityNotFoundException, igual que amb l'OU.
+
+**Grup pare que sí que existeix**
+
+Per comprovar el cas normal, afegeixo GRP_ProvaFill dins de GRP_Prova i miro els membres
+
+```powershell
+Add-ADGroupMember -Identity GRP_Prova -Members GRP_ProvaFill
+Get-ADGroupMember -Identity GRP_Prova | Select-Object Name,objectClass
+```
+
+![Prova del grup pare que existeix](./Imatges%20Crear-grups/prova-pare-existeix.png)
+
+- Esperat: que GRP_ProvaFill surti com a membre de GRP_Prova.
+- Obtingut: surt GRP_ProvaFill de tipus group.

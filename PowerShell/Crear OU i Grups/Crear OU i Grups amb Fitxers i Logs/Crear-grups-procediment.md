@@ -35,3 +35,12 @@ Per comprovar-ho:
 ```powershell
 Get-ADGroupMember -Identity "GRP_Administracio"
 ```
+
+## 2. Parts variables i parts fixes
+
+Un cop tinc les comandes principals, miro quines parts canvien cada vegada que vull crear un grup diferent i quines es mantenen sempre igual.
+
+```powershell
+New-ADGroup -Name "GRP_Direccio" -Path "OU=Grups,DC=musiccloud,DC=local" -GroupScope Global -GroupCategory Security
+Add-ADGroupMember -Identity "GRP_Administracio" -Members "GRP_CapAdministracio"
+```

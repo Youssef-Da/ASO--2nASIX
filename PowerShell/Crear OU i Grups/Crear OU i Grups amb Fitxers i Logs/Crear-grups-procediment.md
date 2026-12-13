@@ -2,3 +2,15 @@
 
 En aquest document explico els passos que he seguit per construir l'script `Crear-grups.ps1`, que crea els grups de seguretat de MusicCloud a partir d'un fitxer CSV i els afegeix dins del seu grup pare.
 
+## 1. Comanda principal
+
+L'objectiu de l'script és crear grups, així que la comanda principal és New-ADGroup. Abans d'escriure l'script, l'he provat directament a la consola del servidor per crear un grup:
+
+```powershell
+New-ADGroup -Name "GRP_Direccio" -Path "OU=Grups,DC=musiccloud,DC=local" -GroupScope Global -GroupCategory Security
+```
+
+- -Name: el nom del grup que volem crear.
+- -Path: l'OU on es crearà el grup.
+- -GroupScope: l'àmbit del grup Global, DomainLocal o Universal.
+- -GroupCategory: el tipus de grup Security o Distribution. 

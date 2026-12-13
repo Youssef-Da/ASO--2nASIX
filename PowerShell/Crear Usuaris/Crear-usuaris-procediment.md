@@ -1,0 +1,18 @@
+# Procediment per crear l'script Crear-usuaris.ps1
+
+L'objectiu de l'script és crear usuaris, així que la comanda principal és `New-ADUser`. Abans d'escriure l'script, l'he provat directament a la consola del servidor per crear un usuari:
+
+## 1. Comanda principal
+
+```powershell
+New-ADUser -Name "Dídac Gassó" -GivenName "Dídac" -Surname "Gassó" -SamAccountName "dgasso" -UserPrincipalName "dgasso@musiccloud.local" -Path "OU=Administracio,OU=Usuaris,DC=musiccloud,DC=local" -AccountPassword (Read-Host -AsSecureString "Contrasenya") -ChangePasswordAtLogon $true -Enabled $true
+```
+
+- -Name: el nom complet de l'usuari.
+- -GivenName i -Surname: el nom i els cognoms.
+- -SamAccountName: el nom d'inici de sessió.
+- -UserPrincipalName: el nom d'inici de sessió amb el domini.
+- -Path: l'OU on es crearà l'usuari.
+- -AccountPassword: la contrasenya inicial, que es demana sense mostrar-la a la pantalla.
+- -ChangePasswordAtLogon: obliga a canviar la contrasenya el primer cop que entra.
+- -Enabled: activa el compte.

@@ -256,3 +256,18 @@ catch {
     return
 }
 ```
+
+**Prova de l'arreglo 2**
+
+Faig un CSV amb una fila amb una OU que no existeix i una altra de bona, i miro el log:
+
+```powershell
+Set-Content ./prova-arreglo2.csv "Nom,Ruta,GrupPare","GRP_ProvaOU,OU=NoExisteix,","GRP_Prova,OU=Grups,"
+./Crear-grups.ps1 -fitxer ./prova-arreglo2.csv -log ./registre-arreglo2-grups.log
+Get-Content ./registre-arreglo2-grups.log
+```
+
+![Log de l'arreglo 2](./Imatges%20Crear-grups/arreglo2-log.png)
+
+- Esperat: error a la fila de l'OU que no existeix, sense crear el grup, i la fila següent es crea amb normalitat.
+- Obtingut: Al log surt `[ERR]` per GRP_ProvaOU i l'script continua i crea GRP_Prova.

@@ -173,3 +173,34 @@ param(
     [string]$log       = ".\registre.log"
 )
 ```
+
+Log: Afegeixo la mateixa funció Escriure-Log que a `Crear-OU.ps1`, que escriu la data, la categoria LOG, ERR o AVIS i el missatge:
+
+```powershell
+function Escriure-Log {
+    param([string]$nivell, [string]$missatge)
+    $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+    Add-Content -Path $log -Value "$data [$nivell] $missatge"
+}
+```
+
+Funció `Crear-Grup`: Es cridava amb -rutaOU i -pare, però només tenia el paràmetre -nom. Ara els té tots tres, i crea el grup a la ruta de la fila:
+
+```powershell
+function Crear-Grup {
+    param([string]$nom, [string]$rutaOU, [string]$pare)
+
+    try {
+        Get-ADGroup -Identity $nom -ErrorAction Stop | Out-Null
+    }
+    catch {
+        New-ADGroup -Name $nom -Path $rutaOU -GroupScope $scope -GroupCategory $categoria -ErrorAction Stop
+        Escriure-Log "LOG" "S'ha creat el grup '$nom' a la ruta '$rutaOU'"
+    }
+
+    if ($pare) {
+        Add-ADGroupMember -Identity $pare -Members $nom -ErrorAction Stop
+        Escriure-Log "LOG" "S'ha afegit el grup '$nom' dins del grup '$pare'"
+    }
+}
+```

@@ -327,3 +327,18 @@ if ($pare) {
     }
 }
 ```
+
+**Prova de l'arreglo 4**
+
+Faig un CSV amb un grup que té un grup pare que no existeix
+
+```powershell
+Set-Content ./prova-arreglo4-grups.csv "Nom,Ruta,GrupPare","GRP_Prova,OU=Grups,GRP_NoExisteix"
+./Crear-grups.ps1 -fitxer ./prova-arreglo4-grups.csv -log ./registre-arreglo4-grups.log
+Get-Content ./registre-arreglo4-grups.log
+```
+
+![Log de l'arreglo 4](./Imatges%20Crear-grups/arreglo4-log.png)
+
+- Esperat: Que el grup es creï i que surti un error perquè el pare no existeix, sense aturar l'script.
+- Obtingut: Al log surt `[LOG]` de la creació de GRP_Prova i `[ERR]` perquè GRP_NoExisteix no existeix.

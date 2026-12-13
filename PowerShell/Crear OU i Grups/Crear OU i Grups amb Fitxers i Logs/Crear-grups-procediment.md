@@ -90,3 +90,19 @@ Tots els errors queden apuntats al fitxer de log, amb la categoria ERR per als e
 | La ruta de l'OU d'un grup no és vàlida | Escriu l'error al log, no crea aquest grup i continua amb la següent fila |
 | El grup ja existeix | Escriu un avís al log, no el torna a crear i continua amb la següent fila |
 | El grup pare no existeix | Escriu l'error al log, crea el grup igualment però no l'afegeix al pare, i continua amb la següent fila |
+
+
+### Comprovació de les situacions d'error
+
+Abans d'escriure l'script, he comprovat al servidor que PowerShell detecta cada situació de l'apartat 4.
+
+**1. La ruta del fitxer CSV no és vàlida**
+
+```powershell
+Test-Path .\noexisteix.csv
+```
+
+![Prova del fitxer CSV que no existeix](./Imatges%20Crear-grups/prova-csv.png)
+
+- Esperat: False, per poder aturar l'script abans de llegir el fitxer.
+- Obtingut: False

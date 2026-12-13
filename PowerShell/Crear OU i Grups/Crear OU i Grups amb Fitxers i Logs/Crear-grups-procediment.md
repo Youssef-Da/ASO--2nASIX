@@ -79,3 +79,14 @@ Quines situacions poden fer que l'script falli?
 | La ruta de l'OU d'un grup no és vàlida | OU=NoExisteix |
 | El grup ja existeix | Tornar a executar l'script amb les mateixes dades |
 | El grup pare no existeix | GrupPare apunta a un grup que no s'ha creat |
+
+## 5. Què farà el programa en cada situació d'error
+
+Tots els errors queden apuntats al fitxer de log, amb la categoria ERR per als errors i AVIS per als avisos.
+
+| Situació | Què fa l'script |
+|---|---|
+| La ruta del fitxer CSV no és vàlida | Escriu l'error al log i cancel·la l'execució, perquè sense dades no pot crear cap grup |
+| La ruta de l'OU d'un grup no és vàlida | Escriu l'error al log, no crea aquest grup i continua amb la següent fila |
+| El grup ja existeix | Escriu un avís al log, no el torna a crear i continua amb la següent fila |
+| El grup pare no existeix | Escriu l'error al log, crea el grup igualment però no l'afegeix al pare, i continua amb la següent fila |

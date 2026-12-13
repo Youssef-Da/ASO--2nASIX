@@ -271,3 +271,26 @@ Get-Content ./registre-arreglo2-grups.log
 
 - Esperat: error a la fila de l'OU que no existeix, sense crear el grup, i la fila següent es crea amb normalitat.
 - Obtingut: Al log surt `[ERR]` per GRP_ProvaOU i l'script continua i crea GRP_Prova.
+
+
+### Arreglo 3. El grup ja existeix
+
+L'error: si el grup ja existeix no s'avisava al log, i s'intentava afegir igualment al grup pare.
+
+Ara si existeix, escric un avís, no el torno a crear i `return` passa a la fila següent:
+
+```powershell
+$existeix = $false
+try {
+    Get-ADGroup -Identity $nom -ErrorAction Stop | Out-Null
+    $existeix = $true
+}
+catch {
+    $existeix = $false
+}
+
+if ($existeix) {
+    Escriure-Log "AVIS" "El grup '$nom' ja existeix, no es torna a crear"
+    return
+}
+```

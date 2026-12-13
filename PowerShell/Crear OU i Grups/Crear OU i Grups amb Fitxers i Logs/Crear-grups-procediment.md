@@ -294,3 +294,17 @@ if ($existeix) {
     return
 }
 ```
+
+**Prova de l'arreglo 3**
+
+Els 10 grups ja existeixen, així que executo l'script amb el CSV complet i miro el log:
+
+```powershell
+./Crear-grups.ps1 -log ./registre-arreglo3-grups.log
+Get-Content ./registre-arreglo3-grups.log
+```
+
+![Log de l'arreglo 3](./Imatges%20Crear-grups/arreglo3-log.png)
+
+- Esperat: un avís per cada grup, sense tornar a crear cap.
+- Obtingut: 10 línies `[AVIS]`, una per grup, i cap `[LOG]` de creació.

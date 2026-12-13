@@ -129,3 +129,15 @@ Get-ADGroup -Identity GRP_Prova | Select-Object Name,DistinguishedName
 
 - Esperat: que trobi el grup, així l'script sabrà que no l'ha de tornar a crear.
 - Obtingut: troba el grup dins de `OU=Grups`.
+
+
+**4. El grup pare no existeix**
+
+```powershell
+Get-ADGroup -Identity GRP_NoExisteix
+```
+
+![Prova del grup pare que no existeix](./Imatges%20Crear-grups/prova-pare-no-existeix.png)
+
+- Esperat: un error, perquè el grup no existeix.
+- Obtingut: ADIdentityNotFoundException, igual que amb l'OU.

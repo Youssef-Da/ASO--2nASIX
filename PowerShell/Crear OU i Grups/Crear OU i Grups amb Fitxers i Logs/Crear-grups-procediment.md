@@ -204,3 +204,11 @@ function Crear-Grup {
     }
 }
 ```
+
+Ruta de cada fila: Abans faltava la coma entre la ruta de la fila i la del domini. Ara la ruta completa es munta així
+
+```powershell
+$rutaCompleta = "$($grup.Ruta),$ruta"
+Crear-Grup -nom $grup.Nom -rutaOU $rutaCompleta -pare $grup.GrupPare
+```
+Per exemple, la fila GRP_Direccio,OU=Grups, es crea a OU=Grups,DC=musiccloud,DC=local.

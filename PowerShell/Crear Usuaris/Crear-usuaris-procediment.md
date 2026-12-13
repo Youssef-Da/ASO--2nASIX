@@ -16,3 +16,21 @@ New-ADUser -Name "Dídac Gassó" -GivenName "Dídac" -Surname "Gassó" -SamAccou
 - -AccountPassword: la contrasenya inicial, que es demana sense mostrar-la a la pantalla.
 - -ChangePasswordAtLogon: obliga a canviar la contrasenya el primer cop que entra.
 - -Enabled: activa el compte.
+
+Per comprovar que s'ha creat correctament
+
+```powershell
+Get-ADUser -Identity "dgasso"
+```
+
+L'usuari també ha de pertànyer al grup del seu departament. Per això necessito una segona comanda
+
+```powershell
+Add-ADGroupMember -Identity "GRP_Administracio" -Members "dgasso"
+```
+
+Per comprovar-ho
+
+```powershell
+Get-ADGroupMember -Identity "GRP_Administracio"
+```

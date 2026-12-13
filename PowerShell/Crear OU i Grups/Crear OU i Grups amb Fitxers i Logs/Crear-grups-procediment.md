@@ -240,3 +240,19 @@ Get-ADGroup -SearchBase "OU=Grups,DC=musiccloud,DC=local" -Filter * | Sort-Objec
 
 - Esperat: els 10 grups creats a OU=Grups, i els 4 grups dins del seu grup pare.
 - Obtingut: S'han creat els 10 grups. GRP_Administracio, GRP_SuportTecnic, GRP_ProduccioMusical i GRP_Informatica tenen com a membre el seu grup, i la resta no en tenen. Al log hi ha una línia d'inici i una de creació per cada grup.
+
+### Arreglo 2. Ruta de l'OU no vàlida a una fila
+
+L'error: si la OU d'una fila no existeix, New-ADGroup falla i l'script s'atura, sense log.
+
+Al principi de Crear-Grup comprovo que la ruta existeix. Si no, escric l'error, no creo el grup i el return passa a la fila següent:
+
+```powershell
+try {
+    Get-ADObject -Identity $rutaOU -ErrorAction Stop | Out-Null
+}
+catch {
+    Escriure-Log "ERR" "La ruta '$rutaOU' no existeix, no es crea el grup '$nom'"
+    return
+}
+```

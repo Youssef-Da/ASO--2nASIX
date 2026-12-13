@@ -155,3 +155,21 @@ Get-ADGroupMember -Identity GRP_Prova | Select-Object Name,objectClass
 
 - Esperat: que GRP_ProvaFill surti com a membre de GRP_Prova.
 - Obtingut: surt GRP_ProvaFill de tipus group.
+
+## 6. Fase 2: arreglar l'script error per error
+
+Els errors de l'script que tenia i com els he arreglat:
+
+### Versió 1. Que funcioni el cas en què tot va bé
+
+Paràmetres: $ruta valia `.\registre.log`, però l'script la feia servir com a ruta d'Active Directory, i Mandatory impedia fer servir els valors per defecte. Ho he separat en paràmetres amb valor per defecte, i he afegit $scope, $categoria i $log, que no existien:
+
+```powershell
+param(
+    [string]$fitxer    = ".\grups_exercici.csv",
+    [string]$ruta      = "DC=musiccloud,DC=local",
+    [string]$scope     = "Global",
+    [string]$categoria = "Security",
+    [string]$log       = ".\registre.log"
+)
+```

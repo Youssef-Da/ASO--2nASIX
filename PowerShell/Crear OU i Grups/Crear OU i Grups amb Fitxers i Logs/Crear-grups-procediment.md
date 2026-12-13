@@ -14,3 +14,24 @@ New-ADGroup -Name "GRP_Direccio" -Path "OU=Grups,DC=musiccloud,DC=local" -GroupS
 - -Path: l'OU on es crearà el grup.
 - -GroupScope: l'àmbit del grup Global, DomainLocal o Universal.
 - -GroupCategory: el tipus de grup Security o Distribution. 
+
+Per comprovar que s'ha creat correctament:
+
+```powershell
+Get-ADGroup -Identity "GRP_Direccio"
+```
+
+Alguns grups han d'anar dins d'un altre per exemple GRP_CapAdministracio dins de GRP_Administracio. Per això necessito una segona comanda:
+
+```powershell
+Add-ADGroupMember -Identity "GRP_Administracio" -Members "GRP_CapAdministracio"
+```
+
+- -Identity: el grup pare, que és el que rep el membre.
+- -Members: el grup que s'afegeix dins del pare.
+
+Per comprovar-ho:
+
+```powershell
+Get-ADGroupMember -Identity "GRP_Administracio"
+```

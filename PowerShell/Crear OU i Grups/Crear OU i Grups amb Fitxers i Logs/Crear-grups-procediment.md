@@ -57,3 +57,14 @@ Add-ADGroupMember -Identity "GRP_Administracio" -Members "GRP_CapAdministracio"
 | -Members | Variable | És el mateix nom del grup que s'acaba de crear |
 
 
+
+## 3. Fitxer de dades d'entrada
+
+Agafo les parts variables de l'apartat 2 com el nom del grup, la seva ruta i el seu grup pare i les poso com a columnes d'un fitxer CSV.
+
+```csv
+Nom,Ruta,GrupPare
+GRP_Administracio,OU=Grups,
+GRP_CapAdministracio,OU=Grups,GRP_Administracio
+```
+

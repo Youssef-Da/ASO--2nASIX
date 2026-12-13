@@ -68,3 +68,14 @@ GRP_Administracio,OU=Grups,
 GRP_CapAdministracio,OU=Grups,GRP_Administracio
 ```
 
+
+## 4. Situacions no normals
+
+Quines situacions poden fer que l'script falli?
+
+| Situació | Exemple |
+|---|---|
+| La ruta del fitxer CSV no és vàlida | El fitxer grups_exercici.csv no existeix o el nom està mal escrit |
+| La ruta de l'OU d'un grup no és vàlida | OU=NoExisteix |
+| El grup ja existeix | Tornar a executar l'script amb les mateixes dades |
+| El grup pare no existeix | GrupPare apunta a un grup que no s'ha creat |

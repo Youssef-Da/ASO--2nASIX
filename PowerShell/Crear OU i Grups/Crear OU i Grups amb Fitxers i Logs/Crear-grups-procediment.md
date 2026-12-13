@@ -106,3 +106,15 @@ Test-Path .\noexisteix.csv
 
 - Esperat: False, per poder aturar l'script abans de llegir el fitxer.
 - Obtingut: False
+
+
+**2. La ruta de l'OU d'un grup no és vàlida**
+
+```powershell
+Get-ADObject -Identity "OU=NoExisteix,DC=musiccloud,DC=local"
+```
+
+![Prova de l'OU que no existeix](./Imatges%20Crear-grups/prova-ou.png)
+
+- Esperat: un error, perquè l'OU no existeix.
+- Obtingut: ADIdentityNotFoundException. Això és el que haurà de capturar el try/catch de l'script.

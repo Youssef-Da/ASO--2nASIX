@@ -34,3 +34,12 @@ Per comprovar-ho
 ```powershell
 Get-ADGroupMember -Identity "GRP_Administracio"
 ```
+
+## 2. Parts variables i parts fixes
+
+Parts que canvien de les comandes principals, miro quines parts canvien cada vegada que vull crear un usuari diferent i quines es mantenen sempre igual.
+
+```powershell
+New-ADUser -Name "Dídac Gassó" -GivenName "Dídac" -Surname "Gassó" -SamAccountName "dgasso" -UserPrincipalName "dgasso@musiccloud.local" -Path "OU=Administracio,OU=Usuaris,DC=musiccloud,DC=local" -AccountPassword (Read-Host -AsSecureString "Contrasenya") -ChangePasswordAtLogon $true -Enabled $true
+Add-ADGroupMember -Identity "GRP_Administracio" -Members "dgasso"
+```

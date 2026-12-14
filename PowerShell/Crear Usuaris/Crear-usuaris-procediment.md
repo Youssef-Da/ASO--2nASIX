@@ -74,3 +74,16 @@ Pere;Espinalt;pespinalt;OU=Externs,OU=Usuaris;
 - Usuari: Serveix per -SamAccountName i -UserPrincipalName.
 - Ruta: l'OU de l'usuari sense el domini, que l'script afegeix.
 - Grup: El grup del departament. Els externs no en tenen, així que el deixo buit.
+
+
+## 4. Situacions no normals
+
+Quines situacions poden fer que l'script falli?
+
+| Situació | Exemple |
+|---|---|
+| La ruta del fitxer CSV no és vàlida | El fitxer usuaris_exercici.csv no existeix o el nom està mal escrit |
+| La ruta de l'OU d'un usuari no és valida | OU=NoExisteix,OU=Usuaris |
+| L'usuari ja existeix | Tornar a executar l'script amb les mateixes dades |
+| El grup de l'usuari no existeix | Grup apunta a un grup que no s'ha creat |
+| La contrasenya no compleix la politica del domini | Una contrasenya massa curta|

@@ -12,7 +12,7 @@ Meritxell;Reglat;mreglat;OU=ProduccioMusical,OU=Usuaris;GRP_ProduccioMusical
 Alícia;Monclús;amonclus;OU=ProduccioMusical,OU=Usuaris;GRP_ProduccioMusical
 Carles;Molins;cmolins;OU=ProduccioMusical,OU=Usuaris;GRP_ProduccioMusical
 Eulàlia;Galcera;egalcera;OU=ProduccioMusical,OU=Usuaris;GRP_ProduccioMusical
-Talia;Costas;tcostas;OU=Informatica,OU=Usuaris;GRP_Informatica,GRP_Administradors
-Alex;Soriano;asoriano;OU=Informatica,OU=Usuaris;GRP_Informatica,GRP_Administradors
+Talia;Costas;tcostas;OU=Informatica,OU=Usuaris;GRP_Informatica;GRP_Administradors
+Alex;Soriano;asoriano;OU=Informatica,OU=Usuaris;GRP_Informatica;GRP_Administradors
 Pere;Espinalt;pespinalt;OU=Externs,OU=Usuaris;
 Neus;Bages;nbages;OU=Externs,OU=Usuaris;

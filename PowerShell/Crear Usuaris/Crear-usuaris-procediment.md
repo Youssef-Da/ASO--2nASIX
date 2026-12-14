@@ -43,3 +43,19 @@ Parts que canvien de les comandes principals, miro quines parts canvien cada veg
 New-ADUser -Name "Dídac Gassó" -GivenName "Dídac" -Surname "Gassó" -SamAccountName "dgasso" -UserPrincipalName "dgasso@musiccloud.local" -Path "OU=Administracio,OU=Usuaris,DC=musiccloud,DC=local" -AccountPassword (Read-Host -AsSecureString "Contrasenya") -ChangePasswordAtLogon $true -Enabled $true
 Add-ADGroupMember -Identity "GRP_Administracio" -Members "dgasso"
 ```
+
+| Part de la comanda | Tipus | Per què |
+|---|---|---|
+| New-ADUser | Fixa | És sempre la mateixa comanda, només creem usuaris |
+| -Name | Variable | És el nom i els cognoms de cada usuari|
+| -GivenName | Variable | Cada usuari té un nom diferent |
+| -Surname | Variable | Cada usuari té uns cognoms diferents |
+| -SamAccountName | Variable | Cada usuari té el seu nom d'inici de sessió |
+| -UserPrincipalName | Variable | Canvia amb l'usuari, però el domini @musiccloud.local sempre és el mateix, així que l'script el forma amb Usuari |
+| -Path | Variable | Cada usuari va a l'OU del seu departament |
+| -AccountPassword | Variable | La contrasenya es demana en executar l'script i no es guarda enlloc, així que és un paràmetre de l'script |
+| -ChangePasswordAtLogon | Fixa | Tots els usuaris han de canviar la contrasenya el primer cop que entren |
+| -Enabled | Fixa | Tots els comptes s'activen en crear-los |
+| Add-ADGroupMember | Fixa | És sempre la mateixa comanda per posar un usuari dins d'un grup |
+| -Identity | Variable | El grup canvia segons el departament de l'usuari |
+| -Members | Variable | És el mateix SamAccountName de l'usuari que s'acaba de crear |

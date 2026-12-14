@@ -59,3 +59,18 @@ Add-ADGroupMember -Identity "GRP_Administracio" -Members "dgasso"
 | Add-ADGroupMember | Fixa | És sempre la mateixa comanda per posar un usuari dins d'un grup |
 | -Identity | Variable | El grup canvia segons el departament de l'usuari |
 | -Members | Variable | És el mateix SamAccountName de l'usuari que s'acaba de crear |
+
+## 3. Fitxer de dades d'entrada
+
+Agafo les parts variables de l'apartat 2 com el nom, els cognoms, l'usuari, la ruta i el grup i les poso com a columnes d'un fitxer CSV.
+
+```csv
+Nom;Cognoms;Usuari;Ruta;Grup
+Dídac;Gassó;dgasso;OU=Administracio,OU=Usuaris;GRP_Administracio
+Pere;Espinalt;pespinalt;OU=Externs,OU=Usuaris;
+```
+
+- Nom i Cognoms: -Name, -GivenName i -Surname.
+- Usuari: Serveix per -SamAccountName i -UserPrincipalName.
+- Ruta: l'OU de l'usuari sense el domini, que l'script afegeix.
+- Grup: El grup del departament. Els externs no en tenen, així que el deixo buit.

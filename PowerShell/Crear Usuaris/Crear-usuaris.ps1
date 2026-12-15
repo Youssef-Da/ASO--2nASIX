@@ -18,6 +18,13 @@ function Crear-Usuaris {
     param([string]$nom, [string]$cognoms, [string]$usuari, [string]$rutaOU, [string]$grup, [string]$grupExtra, [securestring]$contrasenya)
 
     try {
+        Get-ADObject -Identity $rutaOU -ErrorAction Stop | Out-Null
+    }
+    catch {
+        return
+    }
+
+    try {
         New-ADUser `
             -Name "$nom $cognoms" `
             -GivenName $nom `

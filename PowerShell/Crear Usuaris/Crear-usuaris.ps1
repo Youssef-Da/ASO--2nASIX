@@ -18,21 +18,29 @@ function Crear-Usuaris {
     param([string]$nom, [string]$cognoms, [string]$usuari, [string]$rutaOU, [string]$grup, [string]$grupExtra, [securestring]$contrasenya)
 
     try {
-        New-ADUser
-            
-            -Name "$nom $cognoms" 
-            -GivenName $nom 
-            -Surname $cognoms 
-            -SamAccountName $usuari 
-            -UserPrincipalName "$usuari@musiccloud.local" 
-            -Path $rutaOU 
-            -AccountPassword $contrasenya 
-            -ChangePasswordAtLogon $true 
-            -Enabled $true
+        New-ADUser `
+            -Name "$nom $cognoms" `
+            -GivenName $nom `
+            -Surname $cognoms `
+            -SamAccountName $usuari `
+            -UserPrincipalName "$usuari@musiccloud.local" `
+            -Path $rutaOU `
+            -AccountPassword $contrasenya `
+            -ChangePasswordAtLogon $true `
+            -Enabled $true `
+            -ErrorAction Stop
 
-        Add-ADGroupMember -Identity $grup -Members $usuari
+        Add-ADGroupMember -Identity $grup -Members $usuari -ErrorAction Stop
+    }
+    catch {
+        return
+    }
 }
 
-catch {
-    return
+$contrasenya = Read-Host -AsSecureString "Contrasenya inicial"
+$Usuaris = Import-Csv $fitxer -Delimiter ";"
+
+foreach ($u in $Usuaris) {
+    $rutaCompleta = "$($u.Ruta),$ruta"
+    Crear-Usuaris -nom $u.Nom -cognoms $u.Cognoms -usuari $u.Usuari -rutaOU $rutaCompleta -grup $u.Grup -grupExtra $u.GrupExtra -contrasenya $contrasenya
 }

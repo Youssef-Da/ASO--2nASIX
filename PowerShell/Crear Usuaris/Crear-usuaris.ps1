@@ -25,6 +25,13 @@ function Crear-Usuaris {
     }
 
     try {
+        Get-ADUser -Identity $usuari -ErrorAction Stop | Out-Null
+        return
+    }
+    catch {
+    }
+
+    try {
         New-ADUser `
             -Name "$nom $cognoms" `
             -GivenName $nom `

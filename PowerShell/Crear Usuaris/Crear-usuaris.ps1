@@ -30,7 +30,12 @@ function Crear-Usuaris {
             -Enabled $true `
             -ErrorAction Stop
 
-        Add-ADGroupMember -Identity $grup -Members $usuari -ErrorAction Stop
+        if ($grup) {
+            Add-ADGroupMember -Identity $grup -Members $usuari -ErrorAction Stop
+        }
+        if ($AltresGrups) {
+            Add-ADGroupMember -Identity $AltresGrups -Members $usuari -ErrorAction Stop
+        }
     }
     catch {
         return

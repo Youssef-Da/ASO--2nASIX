@@ -66,7 +66,7 @@ Get-WindowsFeature AD-Domain-Services
 ```
 Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
 ```
-![alt text](image.png)
+![Install Domain Service](.\install-DS.png)
 
 
 ### Part 3. Promoció a controlador de domini
@@ -99,11 +99,11 @@ Install-ADDSForest -DomainName "musiccloud.local" -DomainNetbiosName "MUSICCLOUD
 
 ### Part 4. Verificació
 
-![alt text](image-1.png)
+![alt text](.\image-1.png)
 
-![alt text](image-2.png)
+![alt text](.\image-2.png)
 
-![alt text](image-3.png)
+![alt text](.\image-3.png)
 
 
 Després del reinici, comproveu:

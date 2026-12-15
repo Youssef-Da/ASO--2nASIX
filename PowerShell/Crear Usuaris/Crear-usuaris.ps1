@@ -42,6 +42,14 @@ function Crear-Usuaris {
     }
 }
 
+if (-not (Comprovar-Ruta)) {
+    exit
+}
+
+if (-not (Test-Path $fitxer)) {
+    exit
+}
+
 $contrasenya = Read-Host -AsSecureString "Contrasenya inicial"
 $Usuaris = Import-Csv $fitxer -Delimiter ";"
 

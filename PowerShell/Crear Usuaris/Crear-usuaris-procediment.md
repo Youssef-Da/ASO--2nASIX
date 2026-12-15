@@ -65,7 +65,7 @@ Add-ADGroupMember -Identity "GRP_Administracio" -Members "dgasso"
 Agafo les parts variables de l'apartat 2 com el nom, els cognoms, l'usuari, la ruta i el grup i les poso com a columnes d'un fitxer CSV.
 
 ```csv
-Nom;Cognoms;Usuari;Ruta;Grup
+Nom;Cognoms;Usuari;Ruta;Grup;AltresGrups
 Dídac;Gassó;dgasso;OU=Administracio,OU=Usuaris;GRP_Administracio
 Pere;Espinalt;pespinalt;OU=Externs,OU=Usuaris;
 ```
@@ -74,6 +74,7 @@ Pere;Espinalt;pespinalt;OU=Externs,OU=Usuaris;
 - Usuari: Serveix per -SamAccountName i -UserPrincipalName.
 - Ruta: l'OU de l'usuari sense el domini, que l'script afegeix.
 - Grup: El grup del departament. Els externs no en tenen, així que el deixo buit.
+- AltresGrups: un segon grup, només per als administradors (GRP_Administradors). Als altres usuaris el deixo buit.
 
 
 ## 4. Situacions no normals

@@ -15,7 +15,7 @@ function Comprovar-Ruta {
 }
 
 function Crear-Usuaris {
-    param([string]$nom, [string]$cognoms, [string]$usuari, [string]$rutaOU, [string]$grup, [string]$grupExtra, [securestring]$contrasenya)
+    param([string]$nom, [string]$cognoms, [string]$usuari, [string]$rutaOU, [string]$grup, [string]$AltresGrups, [securestring]$contrasenya)
 
     try {
         Get-ADObject -Identity $rutaOU -ErrorAction Stop | Out-Null
@@ -44,15 +44,24 @@ function Crear-Usuaris {
             -Enabled $true `
             -ErrorAction Stop
 
-        if ($grup) {
-            Add-ADGroupMember -Identity $grup -Members $usuari -ErrorAction Stop
-        }
-        if ($AltresGrups) {
-            Add-ADGroupMember -Identity $AltresGrups -Members $usuari -ErrorAction Stop
-        }
     }
     catch {
         return
+    }
+
+    if ($grup) {
+        try {
+            Add-ADGroupMember -Identity $grup -Members $usuari -ErrorAction Stop
+        }
+        catch {
+        }
+    }
+    if ($AltresGrups) {
+        try {
+            Add-ADGroupMember -Identity $AltresGrups -Members $usuari -ErrorAction Stop
+        }
+        catch {
+        }
     }
 }
 
@@ -69,5 +78,5 @@ $Usuaris = Import-Csv $fitxer -Delimiter ";"
 
 foreach ($u in $Usuaris) {
     $rutaCompleta = "$($u.Ruta),$ruta"
-    Crear-Usuaris -nom $u.Nom -cognoms $u.Cognoms -usuari $u.Usuari -rutaOU $rutaCompleta -grup $u.Grup -grupExtra $u.GrupExtra -contrasenya $contrasenya
+    Crear-Usuaris -nom $u.Nom -cognoms $u.Cognoms -usuari $u.Usuari -rutaOU $rutaCompleta -grup $u.Grup -AltresGrups $u.AltresGrups -contrasenya $contrasenya
 }

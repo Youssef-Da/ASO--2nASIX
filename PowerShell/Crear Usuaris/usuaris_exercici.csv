@@ -1,4 +1,4 @@
-Nom;Cognoms;Usuari;Ruta;Grup
+Nom;Cognoms;Usuari;Ruta;Grup;AltresGrups
 Aina;Ciurans;aciurans;OU=Direccio,OU=Usuaris;GRP_Direccio
 Rut;Tornil;rtornil;OU=Direccio,OU=Usuaris;GRP_Direccio
 Dídac;Gassó;dgasso;OU=Administracio,OU=Usuaris;GRP_Administracio

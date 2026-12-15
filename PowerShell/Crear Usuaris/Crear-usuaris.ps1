@@ -15,22 +15,24 @@ function Comprovar-Ruta {
 }
 
 function Crear-Usuaris {
-    param([string]$nom, [string]$rutaOU)
-    try{
+    param([string]$nom, [string]$cognoms, [string]$usuari, [string]$rutaOU, [string]$grup, [string]$grupExtra, [securestring]$contrasenya)
+
+    try {
         New-ADUser
-            -Name
-            -GivenName
-            -Surname
-            -SamAccountName
-            -UserPrincipalName
-            -Path $ruta
-            -AccountPassword
-            -AsSecureString
-            -ChangePasswordAtLogon $true
-            -Enable $true
-        Add-ADGroupMember -Identity $grup -Members 
-    }
-    catch {
-        return
-    }
+            
+            -Name "$nom $cognoms" 
+            -GivenName $nom 
+            -Surname $cognoms 
+            -SamAccountName $usuari 
+            -UserPrincipalName "$usuari@musiccloud.local" 
+            -Path $rutaOU 
+            -AccountPassword $contrasenya 
+            -ChangePasswordAtLogon $true 
+            -Enabled $true
+
+        Add-ADGroupMember -Identity $grup -Members $usuari
+}
+
+catch {
+    return
 }

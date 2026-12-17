@@ -62,15 +62,19 @@ function Crear-Usuaris {
     if ($grup) {
         try {
             Add-ADGroupMember -Identity $grup -Members $usuari -ErrorAction Stop
+            Escriure-Log "LOG" "S'ha afegit l'usuari '$usuari' al grup '$grup'"
         }
         catch {
+            Escriure-Log "ERR" "No s'ha pogut afegir l'usuari '$usuari' al grup '$grup': $($_.Exception.Message)"
         }
     }
     if ($AltresGrups) {
         try {
             Add-ADGroupMember -Identity $AltresGrups -Members $usuari -ErrorAction Stop
+            Escriure-Log "LOG" "S'ha afegit l'usuari '$usuari' al grup '$AltresGrups'"
         }
         catch {
+            Escriure-Log "ERR" "No s'ha pogut afegir l'usuari '$usuari' al grup '$AltresGrups': $($_.Exception.Message)"
         }
     }
 }

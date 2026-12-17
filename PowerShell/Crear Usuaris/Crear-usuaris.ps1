@@ -52,8 +52,10 @@ function Crear-Usuaris {
             -Enabled $true `
             -ErrorAction Stop
 
+        Escriure-Log "LOG" "S'ha creat l'usuari '$usuari' a la ruta '$rutaOU'"
     }
     catch {
+        Escriure-Log "ERR" "No s'ha pogut crear l'usuari '$usuari': $($_.Exception.Message)"
         return
     }
 

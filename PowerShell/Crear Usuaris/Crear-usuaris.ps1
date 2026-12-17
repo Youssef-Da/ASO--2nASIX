@@ -14,6 +14,12 @@ function Comprovar-Ruta {
     }
 }
 
+function Escriure-Log {
+    param([string]$nivell, [string]$missatge)
+    $data = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+    Add-Content -Path $log -Value "$data [$nivell] $missatge"
+}
+
 function Crear-Usuaris {
     param([string]$nom, [string]$cognoms, [string]$usuari, [string]$rutaOU, [string]$grup, [string]$AltresGrups, [securestring]$contrasenya)
 

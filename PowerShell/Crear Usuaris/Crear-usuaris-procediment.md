@@ -88,3 +88,15 @@ Quines situacions poden fer que l'script falli?
 | L'usuari ja existeix | Tornar a executar l'script amb les mateixes dades |
 | El grup de l'usuari no existeix | Grup apunta a un grup que no s'ha creat |
 | La contrasenya no compleix la politica del domini | Una contrasenya massa curta|
+
+
+
+## 5. Què farà el programa en cada situació d'error
+
+| Situació | Què fa l'script |
+|---|---|
+| La ruta del fitxer CSV no és vàlida | Escriu l'error al log i cancel·la l'execució, perquè sense dades no pot crear cap usuari |
+| La ruta de l'OU d'un usuari no és vàlida | Escriu l'error al log, no crea aquest usuari i continua amb la següent fila |
+| L'usuari ja existeix | Escriu un avís al log, no el torna a crear i continua amb la següent fila |
+| El grup de l'usuari no existeix | Escriu l'error al log, crea l'usuari igualment però no l'afegeix a aquest grup, i continua |
+| La contrasenya no compleix la política del domini | Escriu l'error al log, no afegeix l'usuari a cap grup i continua amb la següent fila |

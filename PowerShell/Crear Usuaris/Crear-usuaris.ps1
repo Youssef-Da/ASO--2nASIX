@@ -33,6 +33,7 @@ function Crear-Usuaris {
 
     try {
         Get-ADUser -Identity $usuari -ErrorAction Stop | Out-Null
+        Escriure-Log "AVIS" "L'usuari '$usuari' ja existeix, no es torna a crear"
         return
     }
     catch {

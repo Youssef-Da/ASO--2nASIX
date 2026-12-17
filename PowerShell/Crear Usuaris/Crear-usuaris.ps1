@@ -27,6 +27,7 @@ function Crear-Usuaris {
         Get-ADObject -Identity $rutaOU -ErrorAction Stop | Out-Null
     }
     catch {
+        Escriure-Log "ERR" "La ruta '$rutaOU' no existeix, no es crea l'usuari '$usuari'"
         return
     }
 

@@ -1,4 +1,4 @@
-# Activitat: del disseny a l’arquitectura d’AD DS
+# Activitat: Del disseny a l’arquitectura d’AD DS
 
 # Context
 

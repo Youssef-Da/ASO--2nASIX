@@ -100,3 +100,54 @@ Quines situacions poden fer que l'script falli?
 | L'usuari ja existeix | Escriu un avís al log, no el torna a crear i continua amb la següent fila |
 | El grup de l'usuari no existeix | Escriu l'error al log, crea l'usuari igualment però no l'afegeix a aquest grup, i continua |
 | La contrasenya no compleix la política del domini | Escriu l'error al log, no afegeix l'usuari a cap grup i continua amb la següent fila |
+
+
+## 6. Que funcioni el cas en què tot va bé
+
+El fitxer CSV, la ruta del domini i el fitxer de log amb un valor per defecte
+
+```powershell
+param(
+    [string]$fitxer    = ".\usuaris_exercici.csv",
+    [string]$ruta      = "DC=musiccloud,DC=local",
+    [string]$log       = ".\registre_usuaris.log"
+)
+```
+
+Funció Crear-Usuaris: rep les dades d'una fila, crea l'usuari i l'afegeix als seus grups. Si Grup o AltresGrups estan buits, se'ls salta
+
+```powershell
+function Crear-Usuaris {
+    param([string]$nom, [string]$cognoms, [string]$usuari, [string]$rutaOU, [string]$grup, [string]$AltresGrups, [securestring]$contrasenya)
+
+    New-ADUser `
+        -Name "$nom $cognoms" `
+        -GivenName $nom `
+        -Surname $cognoms `
+        -SamAccountName $usuari `
+        -UserPrincipalName "$usuari@musiccloud.local" `
+        -Path $rutaOU `
+        -AccountPassword $contrasenya `
+        -ChangePasswordAtLogon $true `
+        -Enabled $true
+
+    if ($grup) {
+        Add-ADGroupMember -Identity $grup -Members $usuari
+    }
+    if ($AltresGrups) {
+        Add-ADGroupMember -Identity $AltresGrups -Members $usuari
+    }
+}
+```
+
+Bucle: Demano la contrasenya una sola vegada, llegeixo el CSV i crido la funció per cada fila. A la ruta de la fila li afegeixo la del domini
+
+```powershell
+$contrasenya = Read-Host -AsSecureString "Contrasenya inicial"
+$Usuaris = Import-Csv $fitxer -Delimiter ";"
+
+foreach ($u in $Usuaris) {
+    $rutaCompleta = "$($u.Ruta),$ruta"
+    Crear-Usuaris -nom $u.Nom -cognoms $u.Cognoms -usuari $u.Usuari -rutaOU $rutaCompleta -grup $u.Grup -AltresGrups $u.AltresGrups -contrasenya $contrasenya
+}
+```

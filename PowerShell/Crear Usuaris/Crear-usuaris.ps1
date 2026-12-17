@@ -72,10 +72,12 @@ function Crear-Usuaris {
 }
 
 if (-not (Comprovar-Ruta)) {
+    Escriure-Log "ERR" "La ruta '$ruta' no existeix, es cancel·la l'execució"
     exit
 }
 
 if (-not (Test-Path $fitxer)) {
+    Escriure-Log "ERR" "El fitxer '$fitxer' no existeix, es cancel·la l'execució"
     exit
 }
 
